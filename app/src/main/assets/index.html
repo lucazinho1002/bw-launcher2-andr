@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <style>
+        body {
+            background-color: #111;
+            color: #fff;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .box {
+            text-align: center;
+            background: #222;
+            padding: 30px;
+            border-radius: 8px;
+        }
+        input, button {
+            padding: 10px;
+            font-size: 16px;
+            margin-top: 10px;
+            border-radius: 4px;
+            border: none;
+        }
+        input {
+            width: 200px;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+<div class="box">
+    <h2>Digite seu Nome de Usuário</h2>
+    <input type="text" id="username" placeholder="nome de usuario"><br>
+    <button onclick="enviarNome()">OK</button>
+</div>
+
+<script>
+    function enviarNome() {
+        var nome = document.getElementById("username").value;
+        if (nome.trim() !== "") {
+            // Chama a função nativa do Java enviando o nome digitado
+            AndroidBridge.verificarUsuario(nome);
+        } else {
+            alert("Por favor, digite um nome!");
+        }
+    }
+</script>
+</body>
+</html>
